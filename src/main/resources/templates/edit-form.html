@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Customer</title>
+</head>
+<body>
+<h2>Add an entry</h2>
+
+<form th:action="@{/update/{id}(id=${customer.customerNumber})}" th:object="${customer}" method="post">
+    Customer Number:<br>
+    <input type="text" th:field="*{customerNumber}"><br><br>
+    Customer Name:<br>
+    <input type="text" th:field="*{customerName}"><br><br>
+    Customer Initial Deposit:<br>
+    <input type="text" th:field="*{deposit}"><br><br>
+    Number of years:<br>
+    <input type="text" th:field="*{years}"><br><br>
+    Savings Type:<br>
+    <select th:field="*{savingsType}">
+        <option value="Regular">Regular</option>
+        <option value="Deluxe">Deluxe</option>
+    </select><br><br>
+    <button type="submit">Update</button>
+</form>
+</body>
+</html>
